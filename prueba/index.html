@@ -1456,9 +1456,9 @@ window.cozuTrivia=abre})();
 @keyframes verGlow{0%,62%,100%{box-shadow:0 0 0 0 rgba(255,216,74,0);border-color:rgba(185,174,224,.28)}74%{box-shadow:0 0 10px 1px rgba(255,216,74,.35);border-color:rgba(255,216,74,.6)}}
 @keyframes verShine{0%,60%{left:-60%}80%,100%{left:120%}}
 @media (prefers-reduced-motion:reduce){.ver.nudge,.ver.nudge::after{animation:none}}
-#ver.fab{position:fixed;left:12px;top:calc(14px + env(safe-area-inset-top,0px));margin:0;z-index:798;opacity:1;background:#140c32;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#ver.fab{position:fixed;left:12px;top:calc(8px + env(safe-area-inset-top,0px));margin:0;z-index:798;opacity:1;background:#140c32;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #ver.fab.nudge{animation:verGlow 5s ease-in-out 2.5s infinite}
-.hero>.sky .moon{top:58px}
+.hero>.sky .moon{top:46px}
 #abm{z-index:2147483001}
 #abm .cpn{width:min(400px,100%);overflow:hidden;border-color:#c04bff;box-shadow:0 0 26px rgba(192,75,255,.45)}
 #abm .abhd{position:relative;padding:22px 18px 14px;text-align:center;background:linear-gradient(180deg,#3a1170 0%,#b3308a 75%,#ff7a59 100%)}
@@ -1559,6 +1559,7 @@ if(window.MutationObserver)new MutationObserver(function(){if(m.classList.contai
 #tpb .ftar{margin:8px 0 2px}#tpb .ftar summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--fc)}
 #tpb .ftr{display:flex;gap:8px;font-size:13px;padding:4px 0;border-top:1px solid rgba(255,255,255,.08)}#tpb .ftr span:first-child{flex:1}#tpb .ftr span{min-width:58px;text-align:right}#tpb .ftr span:first-child{text-align:left;min-width:0}#tpb .ftr span:not(:first-child){font-weight:700}#tpb .ftr.fth{border:0;font-size:11px;opacity:.7;text-transform:uppercase}#tpb .ftr.fth span{font-weight:400}#tpb .ftar .nt{font-size:11px}#tpb .ftr.fpl span:first-child{color:#ffd84a}
 
+#tpb .fxr{margin:10px 0 4px;display:grid;gap:6px}#tpb .fxr>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:13px}#tpb .fxr>div.on{border-color:#2ee6e6;background:rgba(46,230,230,.08)}#tpb .fxr small{opacity:.7}#tpb .fxr b{white-space:nowrap}
 #tpb .gps{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
 #gpsb{background:#3d8bff;color:#fff;border:0;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 #gpss{font-size:12px;opacity:.8}
@@ -1678,24 +1679,38 @@ var c=ls("cozu-ferris");if(!(c&&c.ops)||Date.now()-new Date(c.actualizado||0).ge
 get(FERU+"?t="+Math.floor(Date.now()/36e5),function(j){if(j&&j.ops&&j.ops.length){ls("cozu-ferris",j);if(cur===TOOLS_BY.fer)ferDraw()}})}
 
 /* ---------- 💱 Moneda ---------- */
-var FXK="cozu-fx",fxc="USD";
+var FXK="cozu-fx",fxc="USD",CJK="cozu-cambio",CJU="https://raw.githubusercontent.com/CozuMellow/cozumel-sargazo/main/cambio.json";
 function fxRates(){return ls(FXK)}
+// Casa de cambio (Divisas San Jorge, sucursal de Cozumel): "compra" = pesos que te dan por cada dólar.
+function fxCasa(c){var j=ls(CJK),d=j&&j.divisas&&j.divisas[c];if(!d||!(d.compra>0))return 0;
+// Si el dato de la casa de cambio tiene más de 4 días, ya no se usa (queda el bancario).
+var f=Date.parse(String(j.actualizado||"").replace(" ","T"));return f&&Date.now()-f<4*864e5?d.compra:0}
+function fxCasaLoad(cb){var j=ls(CJK);if(j&&j.t&&Date.now()-j.t<3*3600e3)return;
+get(CJU+"?t="+Math.floor(Date.now()/36e5),function(n){if(n&&n.divisas&&n.divisas.USD){n.t=Date.now();ls(CJK,n);cb()}})}
+function fxCasaFecha(){var j=ls(CJK),f=j&&j.actualizado;if(!f)return "";var m=f.match(/^(\d{4})-(\d\d)-(\d\d)\s+(\d\d:\d\d)/);if(!m)return f;
+try{return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString(es()?"es-MX":"en-US",{day:"numeric",month:"short"})+" "+m[4]}catch(e){return f}}
 function fxLoad(cb){get("https://api.frankfurter.app/latest?from=MXN&to=USD,EUR,CAD",function(j){if(j&&j.rates&&j.rates.USD){var r={};for(var k in j.rates)r[k]=1/j.rates[k];ls(FXK,{t:Date.now(),r:r,d:j.date});cb(true)}else alt()},alt);
 function alt(){get("https://open.er-api.com/v6/latest/MXN",function(j){if(j&&j.rates&&j.rates.USD){ls(FXK,{t:Date.now(),r:{USD:1/j.rates.USD,EUR:1/j.rates.EUR,CAD:1/j.rates.CAD}});cb(true)}else cb(false)},function(){cb(false)})}}
 function rFx(){var h="<h4>"+L("Convertidor","Converter")+"</h4>"+
 '<div class="fx"><input id="fxa" type="number" inputmode="decimal" value="20" aria-label="amount"><select id="fxc"><option>USD</option><option>EUR</option><option>CAD</option></select></div>'+
 '<div class="fx"><input id="fxm" type="number" inputmode="decimal" aria-label="MXN"><b style="padding:0 10px">MXN</b></div>'+
-'<div class="chips" id="fxch"></div><p class="nt" id="fxs"></p>'+
-'<p class="wr">💡 '+L("Tiendas, taxis y restaurantes usan su propio tipo de cambio (normalmente más bajo). Pagar en pesos casi siempre sale mejor. Retira de cajeros de bancos y elige «sin conversión».","Shops, taxis and restaurants use their own exchange rate (usually lower). Paying in pesos almost always works out better. Use bank ATMs and choose «without conversion».")+"</p>";return h}
+'<div class="chips" id="fxch"></div><div class="fxr" id="fxs"></div>'+
+'<p class="nt">'+L("El convertidor usa el tipo de cambio de casa de cambio (lo que te dan en pesos por tus dólares), que es el que normalmente se toma en la calle. El bancario es la referencia del mercado: casi nunca te lo dan al cambiar efectivo.","The converter uses the exchange-house rate (the pesos you get for your dollars), which is what's normally used on the street. The bank rate is the market reference: you almost never get it when changing cash.")+"</p>"+
+'<p class="wr">💡 '+L("Tiendas, taxis y restaurantes usan su propio tipo de cambio (parecido al de casa de cambio o más bajo). Pagar en pesos casi siempre sale mejor. Retira de cajeros de bancos y elige «sin conversión».","Shops, taxis and restaurants use their own exchange rate (similar to the exchange-house rate or lower). Paying in pesos almost always works out better. Use bank ATMs and choose «without conversion».")+"</p>";return h}
 function fxAfter(){var a=$("fxa"),mx=$("fxm"),sel=$("fxc");sel.value=fxc;
-function rate(){var r=fxRates();return r&&r.r&&r.r[sel.value]}
-function st(){var r=fxRates();$("fxs").textContent=r?(L("1 "+sel.value+" = ","1 "+sel.value+" = ")+(rate()||0).toFixed(2)+" MXN · "+L("tipo de cambio de referencia, ","reference rate, ")+fecha(r.t)):L("Conéctate a internet para obtener el tipo de cambio.","Connect to the internet to get the exchange rate.")}
+function bank(){var r=fxRates();return r&&r.r&&r.r[sel.value]}
+function rate(){return fxCasa(sel.value)||bank()}
+function st(){var r=fxRates(),c=fxCasa(sel.value),b=bank(),h="";
+if(c)h+='<div class="on"><span>🏪 '+L("Casa de cambio","Exchange house")+' <small>(San Jorge Cozumel · '+fxCasaFecha()+')</small></span><b>1 '+sel.value+" = "+c.toFixed(2)+" MXN</b></div>";
+if(b)h+='<div'+(c?"":' class="on"')+'><span>🏦 '+L("Bancario / de mercado","Bank / market rate")+' <small>('+fecha(r.t)+')</small></span><b>1 '+sel.value+" = "+b.toFixed(2)+" MXN</b></div>";
+$("fxs").innerHTML=h||'<p class="nt">'+L("Conéctate a internet para obtener el tipo de cambio.","Connect to the internet to get the exchange rate.")+"</p>"}
 function fwd(){var r=rate();mx.value=r&&a.value!==""?(a.value*r).toFixed(2):""}
 function back(){var r=rate();a.value=r&&mx.value!==""?(mx.value/r).toFixed(2):""}
 a.oninput=fwd;mx.oninput=back;sel.onchange=function(){fxc=sel.value;fwd();st();chips()};
 function chips(){$("fxch").innerHTML=[5,10,20,50,100].map(function(v){return '<button type="button" data-v="'+v+'">'+v+" "+sel.value+"</button>"}).join("")}
 $("fxch").onclick=function(e){var v=e.target.dataset&&e.target.dataset.v;if(v){a.value=v;fwd()}};
-chips();fwd();st();var r=fxRates();if(!r||Date.now()-r.t>3*3600e3)fxLoad(function(ok){if(ok&&cur===TOOLS_BY.fx){fwd();st()}})}
+chips();fwd();st();var r=fxRates();if(!r||Date.now()-r.t>3*3600e3)fxLoad(function(ok){if(ok&&cur===TOOLS_BY.fx){fwd();st()}});
+fxCasaLoad(function(){if(cur===TOOLS_BY.fx){fwd();st()}})}
 
 /* ---------- 🆘 Emergencias ---------- */
 // [nombre es, nombre en, teléfono, confirmado]
@@ -1959,7 +1974,7 @@ document.body.appendChild(m)}
 setTimeout(function(){if(!window.fetch)return;fetch(U+"?t="+Math.floor(Date.now()/36e5)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.version&&cmp(mine(),j.version)<0&&!snoozed(j.version))show(j)}).catch(function(){})},5000)})();</script>
 <style>#apv .apb{padding:4px 18px 18px;font-size:14px;line-height:1.45}#apv .apb p{margin:4px 0 8px}#apv .apb ul{margin:0 0 10px;padding-left:18px}#apv .apb li{margin:3px 0}#apv .apg{display:block;text-align:center;margin:14px 0 6px;background:#39ff88;color:#042;font-weight:800;border-radius:999px;padding:12px;text-decoration:none;font-size:15px}#apv .apn{display:block;width:100%;background:none;border:0;color:#fff;opacity:.75;font:600 14px system-ui,sans-serif;padding:10px;cursor:pointer}</style>
 <script>/* SOLO PRUEBA: novedades de cada guía de prueba, una sola vez */
-(function(){var H=[{"n":4,"es":["Más espacio entre el botón de versión y la luna.","Ahora cada guía de prueba nueva te muestra sus novedades en esta ventana."],"en":["More space between the version button and the moon.","Each new test guide now shows what changed in this window."]},{"n":5,"es":["Cangrejitos en la arena del pie de página que forman «¡THANK YOU!»."],"en":["Little crabs on the footer beach spelling «THANK YOU!»."]},{"n":6,"es":["El botón de información (i) ahora flota arriba a la izquierda, igual que el de música."],"en":["The info button (i) now floats at the top left, like the music button."]},{"n":7,"es":["El botón de información regresa a su diseño de pastilla (i v1.0), ahora flotante."],"en":["The info button is back to its pill design (i v1.0), now floating."]},{"n":8,"es":["Mi ubicación ahora muestra la precisión del GPS (por ejemplo ±15 m) y, si es baja, un círculo en el mapa."],"en":["My location now shows the GPS accuracy (e.g. ±15 m) and, when it's low, a circle on the map."]},{"n":9,"es":["Mapa de la isla: tocar un número o la lista ya no hace nada (antes filtraba la guía y parecía bloqueada)."],"en":["Island map: tapping a number or the list no longer does anything (it used to filter the guide and seemed stuck)."]},{"n":10,"es":["El botón de información y la luna suben un poco."],"en":["The info button and the moon move up a bit."]},{"n":11,"es":["Mapa de la isla: al tocar un número (o un lugar de la lista) se ilumina y aparece una tarjetita con su descripción y el botón «Ver ficha», que abre la ficha en una ventana sin salir del mapa.","Los números del mapa que se encimaban ahora se ven separados."],"en":["Island map: tapping a number (or a place in the list) highlights it and shows a small card with its description and a «See card» button that opens the card in a window without leaving the map.","Map numbers that overlapped are now spread apart."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
+(function(){var H=[{"n":4,"es":["Más espacio entre el botón de versión y la luna.","Ahora cada guía de prueba nueva te muestra sus novedades en esta ventana."],"en":["More space between the version button and the moon.","Each new test guide now shows what changed in this window."]},{"n":5,"es":["Cangrejitos en la arena del pie de página que forman «¡THANK YOU!»."],"en":["Little crabs on the footer beach spelling «THANK YOU!»."]},{"n":6,"es":["El botón de información (i) ahora flota arriba a la izquierda, igual que el de música."],"en":["The info button (i) now floats at the top left, like the music button."]},{"n":7,"es":["El botón de información regresa a su diseño de pastilla (i v1.0), ahora flotante."],"en":["The info button is back to its pill design (i v1.0), now floating."]},{"n":8,"es":["Mi ubicación ahora muestra la precisión del GPS (por ejemplo ±15 m) y, si es baja, un círculo en el mapa."],"en":["My location now shows the GPS accuracy (e.g. ±15 m) and, when it's low, a circle on the map."]},{"n":9,"es":["Mapa de la isla: tocar un número o la lista ya no hace nada (antes filtraba la guía y parecía bloqueada)."],"en":["Island map: tapping a number or the list no longer does anything (it used to filter the guide and seemed stuck)."]},{"n":10,"es":["El botón de información y la luna suben un poco."],"en":["The info button and the moon move up a bit."]},{"n":11,"es":["Mapa de la isla: al tocar un número (o un lugar de la lista) se ilumina y aparece una tarjetita con su descripción y el botón «Ver ficha», que abre la ficha en una ventana sin salir del mapa.","Los números del mapa que se encimaban ahora se ven separados."],"en":["Island map: tapping a number (or a place in the list) highlights it and shows a small card with its description and a «See card» button that opens the card in a window without leaving the map.","Map numbers that overlapped are now spread apart."]},{"n":12,"es":["El botón de información y la luna suben un poco más.","Convertidor: ahora usa el tipo de cambio de casa de cambio (Divisas San Jorge, Cozumel) y muestra abajo también el bancario, con una explicación."],"en":["The info button and the moon move up a bit more.","Converter: now uses the exchange-house rate (Divisas San Jorge, Cozumel) and also shows the bank rate below, with an explanation."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
 try{prev=localStorage.getItem(K);localStorage.setItem(K,String(ult))}catch(e){}
 var items=H.filter(function(x){return prev===null?x.n===ult:x.n>+prev});if(!items.length)return;
 var m=document.getElementById("nov");if(!m||m.classList.contains("on")||window.COZU_NOV==="pending")return;
