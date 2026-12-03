@@ -1327,7 +1327,7 @@ var mo=new MutationObserver(sync);
 ids.forEach(function(i){var e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden","class"]})});
 sync()})();
 </script>
-<script id="guia-novedades">window.GUIA_NOVEDADES={"v":7,"h":[{"v":6,"es":["Nueva hora de abordaje («A bordo») en la lista de cruceros: 1 hora antes de zarpar.","Nuevo botón ⏰ en la app para poner una alarma y no perder tu barco: 1 hora antes, 30 min antes o a la hora de abordaje.","Ahora verás aquí las novedades de cada actualización de la guía."],"en":["New all-aboard time in the cruise ship list: 1 hour before sailing.","New ⏰ button in the app to set an alarm so you don't miss your ship: 1 hour before, 30 min before or at all-aboard time.","From now on you'll see here what's new in each guide update."]},{"v":7,"es":["Nueva herramienta 🚙 Tours en jeep: 10 tours privados de Jeep Riders Cozumel, con reserva por WhatsApp.","Nueva herramienta 🧩 Arma tu tour: elige paradas y vehículo, y te avisa si te alcanza el tiempo antes de tu crucero.","Mapa de sargazo con datos satelitales recientes por playa.","El clima y el mar se actualizan solos mientras los ves.","Nuevas fichas: Money Bar (en el grupo Clubs de playa y restaurantes) y el arrecife El Cielo.","Menú de herramientas sin desplazarse, olas de playa nuevas y música más tranquila."],"en":["New 🚙 Jeep tours tool: 10 private Jeep Riders Cozumel tours, book on WhatsApp.","New 🧩 Build your tour tool: pick stops and a vehicle, and it warns you if there's time before your cruise.","Sargassum map with recent satellite data for each beach.","Weather and sea conditions now refresh on their own.","New cards: Money Bar (in the new Beach clubs & restaurants group) and El Cielo reef.","Tools menu fits on one screen, new beach waves and calmer music."]}]};</script>
+<script id="guia-novedades">window.GUIA_NOVEDADES={"v":1,"h":[]};</script>
 <!-- Novedades: al abrir una guía nueva, muestra qué cambió (datos en window.GUIA_NOVEDADES) -->
 <style>
 #nov{z-index:2147483000}
@@ -1342,7 +1342,7 @@ sync()})();
 <script>
 (function(){
 var N=window.GUIA_NOVEDADES;if(!N||!N.v||!N.h)return;
-var K="cozu-guia-vista",prev=null,usado=false;
+var K="cozu-guia-vista1",prev=null,usado=false;
 try{usado=localStorage.length>0;prev=localStorage.getItem(K);localStorage.setItem(K,String(N.v))}catch(e){}
 // Instalación nueva (sin nada guardado): no hay "novedades" que contar.
 if(prev===null)prev=usado?N.v-1:N.v;
@@ -1374,7 +1374,7 @@ if(window.MutationObserver)new MutationObserver(pinta).observe(document.document
 (function(){var el=document.getElementById("ver");if(!el)return;
 function pinta(){var e=(document.documentElement.lang||"en").slice(0,2)==="es",a="",g=window.GUIA_NOVEDADES&&window.GUIA_NOVEDADES.v;
 try{a=window.CozuApp&&window.CozuApp.version?String(window.CozuApp.version()):""}catch(x){}
-if(a){a=a.split(".");while(a.length<3)a.push("0");a="v"+a.slice(0,3).join(".")}el.textContent=a}
+if(a)a="v"+a;el.textContent=a}
 pinta();if(window.MutationObserver)new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();
 </script>
 <!-- Asistente de viaje (botón 🧭). Para agregar una herramienta: un objeto más en TOOLS. -->
