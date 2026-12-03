@@ -90,6 +90,7 @@ h1{font:clamp(24px,7vw,32px)/1.5 "Press Start 2P",monospace;color:var(--g);text-
 .scene .fl,.scene .boat{z-index:1}
 .boat{position:absolute;left:0;top:50px;width:34px;height:37px;animation:sail 110s linear infinite;animation-delay:-45s}
 .fw .boat{top:80px}
+.fw .dol{top:72px}
 .boat .bob{animation:bobb 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}.boat svg{display:block;width:34px;height:37px}
 @keyframes sail{from{transform:translateX(-60px)}to{transform:translateX(calc(100vw + 40px))}}
 @keyframes bobb{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(2px) rotate(3deg)}}
@@ -298,7 +299,72 @@ footer.ft .stars{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000
 <g class="rfg"><rect class="rf" x="150" y="62" width="100" height="3" fill="#ffd25e" style="--o:0.95;--t:2.4s;--d:-0.0s;--sx:-3px"/><rect class="rf" x="154" y="67" width="92" height="2" fill="#ffc86a" style="--o:0.89;--t:2.8s;--d:-0.7s;--sx:3px"/><rect class="rf" x="158.5" y="72" width="83" height="3" fill="#ffb87a" style="--o:0.83;--t:3.1s;--d:-1.4s;--sx:-3px"/><rect class="rf" x="163.5" y="78" width="73" height="2" fill="#ffa882" style="--o:0.77;--t:3.5s;--d:-2.1s;--sx:3px"/><rect class="rf" x="168.5" y="84" width="63" height="3" fill="#ff9a8a" style="--o:0.71;--t:2.5s;--d:-2.8s;--sx:-3px"/><rect class="rf" x="174" y="90" width="52" height="2" fill="#ff8e98" style="--o:0.65;--t:2.9s;--d:-0.5s;--sx:3px"/><rect class="rf" x="179" y="96" width="42" height="3" fill="#ff82a2" style="--o:0.59;--t:3.2s;--d:-1.2s;--sx:-3px"/><rect class="rf" x="184" y="102" width="32" height="2" fill="#ff78ae" style="--o:0.53;--t:3.6s;--d:-1.9s;--sx:3px"/><rect class="rf" x="189" y="108" width="22" height="3" fill="#ff70b6" style="--o:0.47;--t:2.6s;--d:-2.6s;--sx:-3px"/><rect class="rf" x="193.5" y="113" width="13" height="2" fill="#ff70bc" style="--o:0.41;--t:2.9s;--d:-0.3s;--sx:3px"/><rect class="rf sp2" x="142" y="66" width="3" height="2" fill="#fff3c8" style="--o:.8;--t:2.2s;--d:-0.3s;--sx:0px"/><rect class="rf sp2" x="258" y="72" width="3" height="2" fill="#fff3c8" style="--o:.8;--t:2.7s;--d:-1.1s;--sx:0px"/><rect class="rf sp2" x="160" y="84" width="3" height="2" fill="#fff3c8" style="--o:.8;--t:3.1s;--d:-2s;--sx:0px"/><rect class="rf sp2" x="240" y="92" width="3" height="2" fill="#fff3c8" style="--o:.8;--t:2.4s;--d:-0.7s;--sx:0px"/><rect class="rf sp2" x="178" y="100" width="3" height="2" fill="#fff3c8" style="--o:.8;--t:2.9s;--d:-1.6s;--sx:0px"/></g>
 <path d="M-1200 126 H0 Q70 110 150 120 T300 116 T400 110 H1600 V180 H-1200Z" fill="url(#sd)"/>
 <path d="M-1200 126 H0 Q70 110 150 120 T300 116 T400 110 H1600" fill="none" stroke="#fff2c8" stroke-width="3" opacity=".7"/>
-</svg></div></div><div class="fsand"><div class="crabs" id="crabs" role="img" aria-label="Thank you"></div><p id="fyr">CozuMellow Tours · since 2022</p></div></footer>
+</svg></div></div><div class="fsand"><div class="crabs" id="crabs" role="img" aria-label="Thank you"></div><p id="fyr">CozuMellow Tours · since 2022</p></div></footer><script>/* Cangrejitos azules en la arena del pie de página: llegan caminando por arriba o por abajo de la palabra
+   (sin pisar a los cangrejos rojos), cavan un hoyo, se meten, se asoman y el hoyo se borra. Como los del título. */
+(function(){
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var fs=document.querySelector(".fsand");if(!fs)return;
+var NS="http://www.w3.org/2000/svg";
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function rnd(a,b){return a+Math.random()*(b-a)}
+var svg=el("svg",{"aria-hidden":"true",class:"fcrab"});svg.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible";
+fs.insertBefore(svg,fs.firstChild);
+var holes=el("g",{},svg),cr=el("g",{},svg),fx=el("g",{},svg);
+function size(){var r=fs.getBoundingClientRect();svg.setAttribute("viewBox","0 0 "+r.width.toFixed(0)+" "+r.height.toFixed(0));return r}
+// Franjas (pies del cangrejo) arriba y abajo de la palabra, sin tocar los cangrejos rojos ni el texto.
+function lanes(){var f=size(),u=[1e9,-1e9],n=0;
+ [].forEach.call(document.querySelectorAll("#crabs .cr"),function(c){var r=c.getBoundingClientRect();if(r.bottom<f.top||r.top>f.bottom)return;n++;u[0]=Math.min(u[0],r.top-f.top);u[1]=Math.max(u[1],r.bottom-f.top)});
+ if(!n)return[];var p=document.getElementById("fyr"),pr=p?p.getBoundingClientRect():null,pt=pr?pr.top-f.top:f.height,L=[];
+ if(u[0]-4>=14)L.push([Math.max(14,u[0]-16),u[0]-4]);
+ if(pt-4>=u[1]+14)L.push([u[1]+14,Math.min(pt-4,u[1]+30)]);
+ return L.length?{L:L,w:f.width}:[]}
+function makeCrab(){
+ var c1="#3d8bff",c2="#1f56b8",hl="#9cc8ff",g=el("g",{});
+ var A=el("g",{},g),B=el("g",{display:"none"},g);
+ [-5,-3,2,4].forEach(function(x){el("rect",{x:x,y:-2,width:1,height:2,fill:c2},A)});
+ [-4,-2,3,5].forEach(function(x){el("rect",{x:x,y:-2,width:1,height:2,fill:c2},B)});
+ el("rect",{x:-4,y:-5,width:8,height:4,fill:c1},g);el("rect",{x:-4,y:-5,width:8,height:1,fill:hl},g);el("rect",{x:-3,y:-2,width:6,height:1,fill:c2},g);
+ el("rect",{x:-7,y:-7,width:3,height:3,fill:c1},g);el("rect",{x:-7,y:-7,width:3,height:1,fill:hl},g);el("rect",{x:-5,y:-4,width:1,height:1,fill:c2},g);
+ el("rect",{x:4,y:-7,width:3,height:3,fill:c1},g);el("rect",{x:4,y:-7,width:3,height:1,fill:hl},g);el("rect",{x:4,y:-4,width:1,height:1,fill:c2},g);
+ el("rect",{x:-3,y:-7,width:1,height:2,fill:c2},g);el("rect",{x:2,y:-7,width:1,height:2,fill:c2},g);
+ el("rect",{x:-3,y:-8,width:1,height:1,fill:"#111"},g);el("rect",{x:2,y:-8,width:1,height:1,fill:"#111"},g);
+ cr.appendChild(g);return{g:g,A:A,B:B}}
+var active=[],parts=[],timers=[],pending=0,sched=false,clock=0;
+function later(s,fn){timers.push({t:clock+s,fn:fn})}
+function spawn(){var Z=lanes();if(!Z.L)return;
+ var ln=Z.L[Math.floor(Math.random()*Z.L.length)],ty=rnd(ln[0],ln[1]),left=Math.random()<.5,tx,tries=0;
+ do{tx=rnd(40,Z.w-40);tries++}while(tries<10&&active.some(function(c){return Math.abs(c.tx-tx)<40&&Math.abs(c.ty-ty)<14}));
+ var sx=left?-18:Z.w+18,cb=makeCrab();
+ var hg=el("g",{opacity:1},holes),rim=el("ellipse",{cx:tx,cy:ty,rx:0,ry:0,fill:"#d69c58"},hg),dk=el("ellipse",{cx:tx,cy:ty+.4,rx:0,ry:0,fill:"#4a2a10"},hg);
+ active.push({cb:cb,tx:tx,ty:ty,x:sx,dir:tx>sx?1:-1,speed:rnd(46,60),ph:"walk",t:0,hg:hg,rim:rim,dk:dk,puff:0})}
+function wave(){var n=Math.random()<.45?2:1;pending=n-1;spawn();if(n===2)later(rnd(1.4,2.4),function(){pending=0;if(active.length<2)spawn()})}
+function puff(x,y){for(var i=0;i<3;i++)parts.push({e:el("rect",{x:x,y:y,width:1.6,height:1.6,fill:Math.random()<.5?"#e0ad66":"#8a5326"},fx),x:x,y:y,vx:rnd(-22,22),vy:rnd(-32,-14),l:0})}
+function tr(c,x,y,k){c.cb.g.setAttribute("transform","translate("+x.toFixed(2)+" "+y.toFixed(2)+") scale(1.25 "+(1.25*k).toFixed(3)+")")}
+function legs(c,t,f){var on=Math.floor(t*f)%2===0;c.cb.A.setAttribute("display",on?"inline":"none");c.cb.B.setAttribute("display",on?"none":"inline")}
+function step(dt){clock+=dt;
+ for(var i=timers.length-1;i>=0;i--){if(clock>=timers[i].t){var f=timers[i].fn;timers.splice(i,1);f()}}
+ for(var j=active.length-1;j>=0;j--){var c=active[j];c.t+=dt;
+  if(c.ph==="walk"){c.x+=c.dir*c.speed*dt;legs(c,c.t,9);tr(c,c.x,c.ty-Math.abs(Math.sin(c.t*13))*.9,1);if((c.dir>0&&c.x>=c.tx)||(c.dir<0&&c.x<=c.tx)){c.x=c.tx;c.ph="dig";c.t=0}}
+  else if(c.ph==="dig"){var p=Math.min(c.t/1.8,1);legs(c,c.t,14);tr(c,c.tx+Math.sin(c.t*32)*1.2,c.ty-Math.abs(Math.sin(c.t*16))*.8,1);
+   c.rim.setAttribute("rx",(9*p).toFixed(2));c.rim.setAttribute("ry",(3*p).toFixed(2));c.dk.setAttribute("rx",(6.5*p).toFixed(2));c.dk.setAttribute("ry",(2.2*p).toFixed(2));
+   c.puff-=dt;if(c.puff<=0){c.puff=.13;puff(c.tx+rnd(-5,5),c.ty-1)}
+   if(c.t>=1.8){c.ph="enter";c.t=0}}
+  else if(c.ph==="enter"){var q=Math.min(c.t/.7,1);tr(c,c.tx,c.ty+2*q,1-q);if(q>=1){cr.removeChild(c.cb.g);c.ph="hole";c.t=0;c.att=false;var rr=Math.random(),n=rr<.35?0:rr<.75?1:2;c.pk=[];var tp=rnd(.6,1.4);for(var z=0;z<n;z++){c.pk.push(tp);tp+=1.1+rnd(.5,1.0)}c.hd=Math.max(3.5,(n?c.pk[n-1]+2:0))}}
+  else if(c.ph==="hole"){var showing=false;for(var z=0;z<c.pk.length;z++){var u=(c.t-c.pk[z])/1.1;if(u>=0&&u<=1){showing=true;var k=.62*Math.sin(Math.PI*u);if(!c.att){cr.appendChild(c.cb.g);c.att=true}legs(c,c.t,6);tr(c,c.tx+Math.sin(c.t*9)*.5,c.ty+2*(1-k/.62*.7),Math.max(k,.05))}}
+   if(!showing&&c.att){cr.removeChild(c.cb.g);c.att=false}
+   if(c.t>=c.hd){if(c.att){cr.removeChild(c.cb.g);c.att=false}c.ph="fade";c.t=0}}
+  else if(c.ph==="fade"){var z=Math.min(c.t/1.8,1);c.hg.setAttribute("opacity",(1-z).toFixed(3));if(z>=1){holes.removeChild(c.hg);active.splice(j,1)}}}
+ for(var m=parts.length-1;m>=0;m--){var a=parts[m];a.l+=dt;a.vy+=95*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.e.setAttribute("x",a.x.toFixed(2));a.e.setAttribute("y",a.y.toFixed(2));a.e.setAttribute("opacity",(1-a.l/.55).toFixed(2));if(a.l>=.55){fx.removeChild(a.e);parts.splice(m,1)}}
+ if(active.length===0&&pending===0&&!sched){sched=true;later(rnd(4,7),function(){sched=false;wave()})}}
+// Solo se mueven cuando el pie de página está a la vista.
+var vis=!("IntersectionObserver" in window),last=0,raf=0;
+function loop(ts){raf=0;if(!vis){last=0;return}if(!last)last=ts;var dt=Math.min((ts-last)/1000,.05);last=ts;step(dt);raf=requestAnimationFrame(loop)}
+function go(){if(!raf)raf=requestAnimationFrame(loop)}
+if(!vis)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)go()}).observe(fs);
+sched=true;later(1.5,function(){sched=false;wave()});go();
+window.__fcrabs=function(){return active.map(function(c){return [c.ph,Math.round(c.tx),Math.round(c.ty)]})};
+})();
+</script>
 <script>/* Cangrejitos en la arena: forman "THANK YOU" o "GRACIAS" según el idioma (cada punto de la letra es un cangrejo).
    Al tocarlos salen corriendo hacia los lados y a los 3 segundos regresan. */
 (function(){var box=document.getElementById("crabs");if(!box)return;
@@ -2071,7 +2137,7 @@ setTimeout(function(){if(!window.fetch)return;fetch(U+"?t="+Math.floor(Date.now(
 (function(){var w=0;function fit(){var pl=document.querySelector(".qw")||document.getElementById("q"),r=document.documentElement;if(!pl)return;if(innerWidth===w&&r.style.getPropertyValue("--skyx"))return;w=innerWidth;r.style.setProperty("--skyx","0px");var y=pl.getBoundingClientRect().bottom+pageYOffset,e=Math.round(innerHeight+2-y)/* el borde de «Mi lista» (justo debajo del buscador) queda fuera de la pantalla */;e=Math.max(0,Math.min(e,320));r.style.setProperty("--skyx",e+"px");if(e>0){var y2=pl.getBoundingClientRect().bottom+pageYOffset,e2=Math.max(0,Math.min(Math.round(e+innerHeight+2-y2),340));if(e2!==e)r.style.setProperty("--skyx",e2+"px")}/* 2.ª pasada: el margen de la descripción se junta con el de arriba */}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fit);else fit();function re(){var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;w=0;fit()}addEventListener("load",function(){re();setTimeout(re,700);setTimeout(re,2000)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(re);addEventListener("resize",fit)})();</script>
 <script>/* SOLO PRUEBA: novedades de cada guía de prueba, una sola vez */
-(function(){var H=[{"n":37,"es":["Prueba: el botón de probar alarma ahora es solo el emoji 🧪 en la esquina superior derecha del reloj; la portada ya no se mueve."],"en":["Test: the test-alarm button is now just the 🧪 emoji in the top-right corner of the clock; the cover no longer shifts."]},{"n":38,"es":["Buscador: ahora se ven todas las fichas encontradas en la lista, aunque sean más de 6."],"en":["Search: all matching cards are now listed, even when there are more than 6."]},{"n":39,"es":["Nueva ficha en Vida marina: Estrella de mar cojín, la que vive en El Cielo. El grupo «Crustáceos, moluscos y esponjas» ahora se llama «Invertebrados»."],"en":["New Sea life card: Cushion sea star, the one that lives at El Cielo. The “Shellfish & sponges” group is now called “Invertebrates”."]},{"n":40,"es":["Estrella de mar cojín: ahora con dos fotos (tócalas para verlas en grande)."],"en":["Cushion sea star: now with two photos (tap to view them full size)."]},{"n":41,"es":["Aviso de la música rediseñado: tarjeta flotante centrada, ícono alineado con el título y botones «No volver a mostrar» y «Entendido»."],"en":["Redesigned music tip: centered floating card, icon aligned with the title, and “Don't show again” and “Got it” buttons."]},{"n":42,"es":["El aviso de la música ahora solo tiene el botón «No volver a mostrar»."],"en":["The music notice now only has the \"Don't show again\" button."]},{"n":43,"es":["El botón «No volver a mostrar» del aviso de música ahora es verde y está más arriba."],"en":["The \"Don't show again\" button in the music notice is now green and sits higher."]},{"n":44,"es":["El aviso de la música ahora aparece en el centro de la pantalla."],"en":["The music notice now appears in the center of the screen."]},{"n":45,"es":["Ferris: el aviso amarillo de horarios ahora está arriba, debajo de la indicación de la alarma."],"en":["Ferries: the yellow schedule warning is now at the top, under the alarm hint."]},{"n":46,"es":["Pie de página: el barco ahora navega sobre el mar, igual que en el fondo del título."],"en":["Footer: the boat now sails on the sea, just like in the title background."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
+(function(){var H=[{"n":38,"es":["Buscador: ahora se ven todas las fichas encontradas en la lista, aunque sean más de 6."],"en":["Search: all matching cards are now listed, even when there are more than 6."]},{"n":39,"es":["Nueva ficha en Vida marina: Estrella de mar cojín, la que vive en El Cielo. El grupo «Crustáceos, moluscos y esponjas» ahora se llama «Invertebrados»."],"en":["New Sea life card: Cushion sea star, the one that lives at El Cielo. The “Shellfish & sponges” group is now called “Invertebrates”."]},{"n":40,"es":["Estrella de mar cojín: ahora con dos fotos (tócalas para verlas en grande)."],"en":["Cushion sea star: now with two photos (tap to view them full size)."]},{"n":41,"es":["Aviso de la música rediseñado: tarjeta flotante centrada, ícono alineado con el título y botones «No volver a mostrar» y «Entendido»."],"en":["Redesigned music tip: centered floating card, icon aligned with the title, and “Don't show again” and “Got it” buttons."]},{"n":42,"es":["El aviso de la música ahora solo tiene el botón «No volver a mostrar»."],"en":["The music notice now only has the \"Don't show again\" button."]},{"n":43,"es":["El botón «No volver a mostrar» del aviso de música ahora es verde y está más arriba."],"en":["The \"Don't show again\" button in the music notice is now green and sits higher."]},{"n":44,"es":["El aviso de la música ahora aparece en el centro de la pantalla."],"en":["The music notice now appears in the center of the screen."]},{"n":45,"es":["Ferris: el aviso amarillo de horarios ahora está arriba, debajo de la indicación de la alarma."],"en":["Ferries: the yellow schedule warning is now at the top, under the alarm hint."]},{"n":46,"es":["Pie de página: el barco ahora navega sobre el mar, igual que en el fondo del título."],"en":["Footer: the boat now sails on the sea, just like in the title background."]},{"n":47,"es":["Pie de página: los delfines ahora saltan desde el mar y aparecen cangrejitos azules que caminan arriba y abajo de «Gracias», cavan su hoyo y se asoman."],"en":["Footer: the dolphins now jump from the sea, and little blue crabs walk above the 'Thank you', dig a hole and peek out."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
 try{prev=localStorage.getItem(K);localStorage.setItem(K,String(ult))}catch(e){}
 var items=H.filter(function(x){return prev===null?x.n===ult:x.n>+prev});if(!items.length)return;
 var m=document.getElementById("nov");if(!m||m.classList.contains("on")||window.COZU_NOV==="pending")return;
