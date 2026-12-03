@@ -163,7 +163,10 @@ input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;widt
 /* labels stay readable over a zoomed photo: dark pill above the image */
 #lbh,#lbz{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px)}
 #lbh,#lbz,#lbc{z-index:2;background:rgba(5,2,20,.78);padding:7px 16px;border-radius:999px;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}
-#lbc{position:relative;border-radius:12px}
+#lbc{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100% - 32px);border-radius:12px}
+/* room above and below so the unzoomed photo sits between the top hint and the caption */
+#lb{padding:calc(64px + env(safe-area-inset-top,0px)) 16px calc(150px + env(safe-area-inset-bottom,0px))}
+#lbi{max-height:100%}
 .figs{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px}.figs .fig{flex:1 1 0;min-width:0;margin:0}.figs .photo{width:100%;max-height:none}.figs figcaption{font-size:13px;margin-top:6px}
 .ph:has(.flag){display:block;width:250px;max-width:85%;margin:0 auto}
 .flag{display:block;width:100%;max-width:none;margin:0;border-radius:12px;border:2px solid #3b2a7a;box-sizing:border-box}
