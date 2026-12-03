@@ -1900,6 +1900,23 @@ m.addEventListener("click",function(ev){if(ev.target===m||ev.target.closest(".ap
 document.body.appendChild(m)}
 setTimeout(function(){if(!window.fetch)return;fetch(U+"?t="+Math.floor(Date.now()/36e5)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.version&&cmp(mine(),j.version)<0&&!snoozed(j.version))show(j)}).catch(function(){})},5000)})();</script>
 <style>#apv .apb{padding:4px 18px 18px;font-size:14px;line-height:1.45}#apv .apb p{margin:4px 0 8px}#apv .apb ul{margin:0 0 10px;padding-left:18px}#apv .apb li{margin:3px 0}#apv .apg{display:block;text-align:center;margin:14px 0 6px;background:#39ff88;color:#042;font-weight:800;border-radius:999px;padding:12px;text-decoration:none;font-size:15px}#apv .apn{display:block;width:100%;background:none;border:0;color:#fff;opacity:.75;font:600 14px system-ui,sans-serif;padding:10px;cursor:pointer}</style>
+<script>/* SOLO PRUEBA: novedades de cada guía de prueba, una sola vez */
+(function(){var H=[{"n":4,"es":["Más espacio entre el botón de versión y la luna.","Ahora cada guía de prueba nueva te muestra sus novedades en esta ventana."],"en":["More space between the version button and the moon.","Each new test guide now shows what changed in this window."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
+try{prev=localStorage.getItem(K);localStorage.setItem(K,String(ult))}catch(e){}
+var items=H.filter(function(x){return prev===null?x.n===ult:x.n>+prev});if(!items.length)return;
+var m=document.getElementById("nov");if(!m||m.classList.contains("on")||window.COZU_NOV==="pending")return;
+window.COZU_NOV="pending";items.reverse();
+function es(){return (document.documentElement.lang||"en").slice(0,2)==="es"}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pinta(){var e=es(),h="";items.forEach(function(x){if(items.length>1)h+='<li class="novv">'+(e?"Prueba ":"Test ")+x.n+"</li>";
+((e?x.es:x.en)||[]).forEach(function(t){h+="<li>"+esc(t)+"</li>"})});
+document.getElementById("novl").innerHTML=h;document.getElementById("novt").textContent=e?"🧪 Novedades de la prueba":"🧪 What's new in this test";
+document.getElementById("novok").textContent=e?"¡Genial!":"Got it!"}
+function cierra(){m.classList.remove("on");window.COZU_NOV="closed"}
+document.getElementById("novx").onclick=cierra;document.getElementById("novok").onclick=cierra;
+m.addEventListener("click",function(ev){if(ev.target===m)cierra()});
+setTimeout(function(){pinta();m.classList.add("on")},1200)})();
+</script>
 </body>
 </html>
 
