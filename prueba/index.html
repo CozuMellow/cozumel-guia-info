@@ -239,8 +239,8 @@ footer.ft .stars{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000
 .fw>.sky{position:absolute;top:0;bottom:90px;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;z-index:0}
 .fw>.scene{position:relative;z-index:1;left:50%;width:100vw;transform:translateX(-50%);margin-bottom:0}
 .fw>.scene>svg:not(.palm){-webkit-mask-image:none;mask-image:none}
-.fsand{position:relative;z-index:1;left:50%;width:100vw;transform:translateX(-50%);margin-top:-3px;background:#b9783a;padding:22px 16px calc(92px + env(safe-area-inset-bottom,0px));text-align:center}
-.crabs{width:min(300px,84vw);margin:-4px auto 16px}.crabs svg{display:block;width:100%;height:auto;overflow:visible}.crabs use{animation:crab 1.6s steps(2,jump-none) infinite}@keyframes crab{0%,40%{transform:translateX(0)}50%,90%{transform:translateX(1.2px)}}@media (prefers-reduced-motion:reduce){.crabs use{animation:none}}
+.fsand{position:relative;z-index:1;left:50%;width:100vw;transform:translateX(-50%);margin-top:-3px;overflow:hidden;background:#b9783a;padding:22px 16px calc(92px + env(safe-area-inset-bottom,0px));text-align:center}
+.crabs{width:min(320px,88vw);margin:-4px auto 16px;cursor:pointer;-webkit-user-select:none;user-select:none}.crabs svg{display:block;width:100%;height:auto;overflow:visible}.crabs use{animation:crab 1.6s steps(2,jump-none) infinite}.crabs svg.run use{animation-duration:.22s}.crabs .cb{transition:transform .25s ease-in,opacity .25s ease-in}.crabs .cr.in .cb{transform:scale(0);opacity:0}.crabs .hl{fill:#5a3214;stroke:#8a5326;stroke-width:1;animation:hlIn .25s ease-out both;transition:opacity .5s}.crabs .hl.off{opacity:0}@keyframes hlIn{from{transform-box:fill-box;transform-origin:center;transform:scale(0)}to{transform-box:fill-box;transform-origin:center;transform:scale(1)}}@keyframes crab{0%,40%{transform:translateX(0)}50%,90%{transform:translateX(1.2px)}}@media (prefers-reduced-motion:reduce){.crabs use{animation:none}}
 .fsand p{margin:0;font:600 15px/1.4 Inter,system-ui,sans-serif;color:#3a2210;letter-spacing:.02em}
 .fbn{flex:1 1 100%;text-align:center;margin-top:14px;font:clamp(18px,6vw,28px)/1.2 "Press Start 2P",monospace;color:var(--p);text-shadow:0 0 8px var(--p),0 0 18px var(--p)}
 .fw>.sky .moon{top:44px}.hero>.sky .moon{top:52px}
@@ -297,20 +297,63 @@ footer.ft .stars{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000
 <path d="M-1200 126 H0 Q70 110 150 120 T300 116 T400 110 H1600 V180 H-1200Z" fill="url(#sd)"/>
 <path d="M-1200 126 H0 Q70 110 150 120 T300 116 T400 110 H1600" fill="none" stroke="#fff2c8" stroke-width="3" opacity=".7"/>
 </svg></div></div><div class="fsand"><div class="crabs" id="crabs" role="img" aria-label="Thank you"></div><p id="fyr">CozuMellow Tours · since 2022</p></div></footer>
-<script>/* Cangrejitos en la arena que forman "¡THANK YOU!" (cada punto de la letra es un cangrejo) */
+<script>/* Cangrejitos en la arena: forman "THANK YOU" o "GRACIAS" según el idioma (cada punto de la letra es un cangrejo).
+   Al tocarlos salen corriendo hacia los lados, algunos se meten en agujeros, y a los 3 segundos regresan. */
 (function(){var box=document.getElementById("crabs");if(!box)return;
-var F={"¡":["X",".","X","X","X","X","X"],"!":["X","X","X","X","X",".","X"],
-T:["XXXXX","..X..","..X..","..X..","..X..","..X..","..X.."],H:["X...X","X...X","X...X","XXXXX","X...X","X...X","X...X"],
+var F={T:["XXXXX","..X..","..X..","..X..","..X..","..X..","..X.."],H:["X...X","X...X","X...X","XXXXX","X...X","X...X","X...X"],
 A:[".XXX.","X...X","X...X","XXXXX","X...X","X...X","X...X"],N:["X...X","XX..X","X.X.X","X..XX","X...X","X...X","X...X"],
 K:["X...X","X..X.","X.X..","XX...","X.X..","X..X.","X...X"],Y:["X...X","X...X",".X.X.","..X..","..X..","..X..","..X.."],
-O:[".XXX.","X...X","X...X","X...X","X...X","X...X",".XXX."],U:["X...X","X...X","X...X","X...X","X...X","X...X",".XXX."]};
-var C=8,R=7,lines=["THANK","YOU"],pts=[],W=0;
-lines.forEach(function(t){var w=0;t.split("").forEach(function(ch,i){w+=F[ch][0].length+(i?1:0)});W=Math.max(W,w)});
-lines.forEach(function(t,li){var w=0;t.split("").forEach(function(ch,i){w+=F[ch][0].length+(i?1:0)});
-var x=Math.round((W-w)/2),y0=li*(7+2);t.split("").forEach(function(ch){var g=F[ch];g.forEach(function(row,ry){row.split("").forEach(function(c,rx){if(c==="X")pts.push([x+rx,y0+ry])})});x+=g[0].length+1})});
-var crab='<symbol id="tkcrab" viewBox="0 0 7 6"><path fill="#e8442e" d="M0 0h1v1h1v1h3V1h1V0h1v2H6v1h1v1H6v1H5v1H4V5H3v1H2V5H1V4H0V3h1V2H0z"/><path fill="#ff7a52" d="M2 2h3v1H2z"/><path fill="#120a2e" d="M2 3h1v1H2zM4 3h1v1H4z"/></symbol>';
-var u="";pts.forEach(function(p){var d=(Math.random()*1.6).toFixed(2);u+='<use href="#tkcrab" x="'+(p[0]*C)+'" y="'+(p[1]*R)+'" width="7" height="6" style="animation-delay:-'+d+'s"/>'});
-box.innerHTML='<svg viewBox="-1 -1 '+(W*C+1)+' '+(16*R+1)+'" aria-hidden="true"><defs>'+crab+'</defs>'+u+'</svg>'})();
+O:[".XXX.","X...X","X...X","X...X","X...X","X...X",".XXX."],U:["X...X","X...X","X...X","X...X","X...X","X...X",".XXX."],
+G:[".XXX.","X...X","X....","X.XXX","X...X","X...X",".XXX."],R:["XXXX.","X...X","X...X","XXXX.","X.X..","X..X.","X...X"],
+C:[".XXX.","X...X","X....","X....","X....","X...X",".XXX."],I:["XXX",".X.",".X.",".X.",".X.",".X.","XXX"],
+S:[".XXXX","X....","X....",".XXX.","....X","....X","XXXX."]};
+var CW=8,RH=7,VW=320,VH=126,busy=false,lang="";
+var NS="http://www.w3.org/2000/svg";
+box.innerHTML='<svg viewBox="0 0 '+VW+' '+VH+'" aria-hidden="true"><defs><symbol id="tkcrab" viewBox="0 0 7 6"><path fill="#e8442e" d="M0 0h1v1h1v1h3V1h1V0h1v2H6v1h1v1H6v1H5v1H4V5H3v1H2V5H1V4H0V3h1V2H0z"/><path fill="#ff7a52" d="M2 2h3v1H2z"/><path fill="#120a2e" d="M2 3h1v1H2zM4 3h1v1H4z"/></symbol></defs><g class="hls"></g><g class="crs"></g></svg>';
+var svg=box.firstChild,HL=svg.querySelector(".hls"),CR=svg.querySelector(".crs");
+function es(){return (document.documentElement.lang||"en").slice(0,2)==="es"}
+// Posiciones (centro de cada cangrejo, en unidades del dibujo) para la palabra del idioma actual.
+function layout(){var lines=es()?["GRACIAS"]:["THANK","YOU"],pts=[],W=0;
+function wid(t){var w=0;t.split("").forEach(function(ch,i){w+=F[ch][0].length+(i?1:0)});return w}
+lines.forEach(function(t){W=Math.max(W,wid(t))});
+var rows=lines.length*7+(lines.length-1)*2,s=Math.min(VW/(W*CW),VH/(rows*RH),1.45),ox=(VW-W*CW*s)/2,oy=(VH-rows*RH*s)/2;
+lines.forEach(function(t,li){var x=Math.round((W-wid(t))/2),y0=li*9;t.split("").forEach(function(ch){var g=F[ch];
+g.forEach(function(row,ry){row.split("").forEach(function(c,rx){if(c==="X")pts.push([ox+((x+rx)*CW+3.5)*s,oy+((y0+ry)*RH+3)*s])})});x+=g[0].length+1})});
+return {pts:pts,s:s}}
+function mk(p,s){var g=document.createElementNS(NS,"g"),b=document.createElementNS(NS,"g"),u=document.createElementNS(NS,"use");
+g.setAttribute("class","cr");b.setAttribute("class","cb");u.setAttribute("href","#tkcrab");
+u.setAttribute("x",-3.5*s);u.setAttribute("y",-3*s);u.setAttribute("width",7*s);u.setAttribute("height",6*s);
+u.style.animationDelay="-"+(Math.random()*1.6).toFixed(2)+"s";b.appendChild(u);g.appendChild(b);g._p=p;pos(g,p[0],p[1]);CR.appendChild(g);return g}
+function pos(g,x,y){g.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px)"}
+// Cuántas unidades del dibujo hay del centro al borde de la pantalla (para salir de la vista).
+function edge(){var m=svg.getScreenCTM(),k=m&&m.a?m.a:1,r=svg.getBoundingClientRect();
+return {l:-(r.left+30)/k,r:VW+(window.innerWidth-r.right+30)/k}}
+function label(){box.setAttribute("aria-label",es()?"Gracias":"Thank you")}
+function build(){lang=es()?"es":"en";CR.textContent="";var L=layout();L.pts.forEach(function(p){mk(p,L.s)});label()}
+function scatter(){if(busy)return;busy=true;svg.classList.add("run");var E=edge(),cs=[].slice.call(CR.children),holes=[];
+var nh=4+Math.floor(Math.random()*3);for(var i=0;i<nh;i++){var hx=30+Math.random()*(VW-60),hy=14+Math.random()*(VH-28),
+e=document.createElementNS(NS,"ellipse");e.setAttribute("cx",hx);e.setAttribute("cy",hy);e.setAttribute("rx",7);e.setAttribute("ry",3);
+e.setAttribute("class","hl");HL.appendChild(e);holes.push([hx,hy])}
+cs.forEach(function(g){var x=g._p[0],y=g._p[1],t;
+if(Math.random()<.3){var h=holes[0],bd=1e9;holes.forEach(function(q){var d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;h=q}});
+t=.35+bd/400+Math.random()*.15;g.style.transition="transform "+t.toFixed(2)+"s cubic-bezier(.3,.1,.5,1)";pos(g,h[0],h[1]);
+setTimeout(function(){g.classList.add("in")},t*1000)}
+else{var right=x>VW/2?Math.random()<.85:Math.random()<.15,tx=right?E.r:E.l;t=.6+Math.abs(tx-x)/420+Math.random()*.35;
+g.style.transition="transform "+t.toFixed(2)+"s cubic-bezier(.4,0,.8,.6) "+(Math.random()*.15).toFixed(2)+"s";pos(g,tx,y+(Math.random()-.5)*16)}});
+setTimeout(function(){[].forEach.call(HL.children,function(e){e.classList.add("off")})},2300);
+setTimeout(back,3000)}
+// Regresan desde los dos lados y vuelven a formar la palabra (en el idioma actual).
+function back(){HL.textContent="";CR.textContent="";lang=es()?"es":"en";label();var L=layout(),E=edge(),last=0;
+L.pts.forEach(function(p){var g=mk(p,L.s),left=p[0]<VW/2,sx=left?E.l:E.r,d=Math.random()*.5,t=.9+Math.abs(p[0]-sx)/380+Math.random()*.3;
+g.style.transition="none";pos(g,sx,p[1]+(Math.random()-.5)*20);last=Math.max(last,d+t);g._t=t;g._d=d});
+CR.getBoundingClientRect();getComputedStyle(CR.lastChild||CR).transform;
+[].forEach.call(CR.children,function(g){g.style.transition="transform "+g._t.toFixed(2)+"s cubic-bezier(.2,.6,.4,1) "+g._d.toFixed(2)+"s";pos(g,g._p[0],g._p[1])});
+setTimeout(function(){svg.classList.remove("run");busy=false},last*1000+150)}
+box.addEventListener("click",scatter);
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)box.removeEventListener("click",scatter);
+build();
+if(window.MutationObserver)new MutationObserver(function(){if((es()?"es":"en")!==lang&&!busy)build()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
 </script>
 </div>
 <button class="up svf" id="svf" type="button"></button><button class="up" id="up" type="button">▲</button>
@@ -1974,7 +2017,7 @@ document.body.appendChild(m)}
 setTimeout(function(){if(!window.fetch)return;fetch(U+"?t="+Math.floor(Date.now()/36e5)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.version&&cmp(mine(),j.version)<0&&!snoozed(j.version))show(j)}).catch(function(){})},5000)})();</script>
 <style>#apv .apb{padding:4px 18px 18px;font-size:14px;line-height:1.45}#apv .apb p{margin:4px 0 8px}#apv .apb ul{margin:0 0 10px;padding-left:18px}#apv .apb li{margin:3px 0}#apv .apg{display:block;text-align:center;margin:14px 0 6px;background:#39ff88;color:#042;font-weight:800;border-radius:999px;padding:12px;text-decoration:none;font-size:15px}#apv .apn{display:block;width:100%;background:none;border:0;color:#fff;opacity:.75;font:600 14px system-ui,sans-serif;padding:10px;cursor:pointer}</style>
 <script>/* SOLO PRUEBA: novedades de cada guía de prueba, una sola vez */
-(function(){var H=[{"n":8,"es":["Mi ubicación ahora muestra la precisión del GPS (por ejemplo ±15 m) y, si es baja, un círculo en el mapa."],"en":["My location now shows the GPS accuracy (e.g. ±15 m) and, when it's low, a circle on the map."]},{"n":9,"es":["Mapa de la isla: tocar un número o la lista ya no hace nada (antes filtraba la guía y parecía bloqueada)."],"en":["Island map: tapping a number or the list no longer does anything (it used to filter the guide and seemed stuck)."]},{"n":10,"es":["El botón de información y la luna suben un poco."],"en":["The info button and the moon move up a bit."]},{"n":11,"es":["Mapa de la isla: al tocar un número (o un lugar de la lista) se ilumina y aparece una tarjetita con su descripción y el botón «Ver ficha», que abre la ficha en una ventana sin salir del mapa.","Los números del mapa que se encimaban ahora se ven separados."],"en":["Island map: tapping a number (or a place in the list) highlights it and shows a small card with its description and a «See card» button that opens the card in a window without leaving the map.","Map numbers that overlapped are now spread apart."]},{"n":12,"es":["El botón de información y la luna suben un poco más.","Convertidor: ahora usa el tipo de cambio de casa de cambio (Divisas San Jorge, Cozumel) y muestra abajo también el bancario, con una explicación."],"en":["The info button and the moon move up a bit more.","Converter: now uses the exchange-house rate (Divisas San Jorge, Cozumel) and also shows the bank rate below, with an explanation."]},{"n":13,"es":["Convertidor: el tipo de cambio de casa de cambio ahora se revisa cada hora."],"en":["Converter: the exchange-house rate is now checked every hour."]},{"n":14,"es":["El botón de información vuelve a brillar suave cada 5 segundos, ahora siempre (ya no se apaga después del primer toque)."],"en":["The info button glows softly every 5 seconds again, now always (it no longer stops after the first tap)."]},{"n":15,"es":["Mapa de la isla: los nombres de la lista y de la tarjetita ya salen en español."],"en":["Island map: list and card names now follow the selected language."]},{"n":16,"es":["Convertidor: las cajas de cantidad, moneda y MXN quedan alineadas y los botones de montos caben en una sola fila."],"en":["Converter: amount, currency and MXN boxes are aligned and the amount buttons fit on one row."]},{"n":17,"es":["Los cangrejitos del pie de página ahora dicen «THANK YOU», sin signos de admiración.","Se quitó la línea oscura entre la playa y la arena del pie de página."],"en":["The footer crabs now spell «THANK YOU», without exclamation marks.","Removed the dark line between the beach and the sand in the footer."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
+(function(){var H=[{"n":9,"es":["Mapa de la isla: tocar un número o la lista ya no hace nada (antes filtraba la guía y parecía bloqueada)."],"en":["Island map: tapping a number or the list no longer does anything (it used to filter the guide and seemed stuck)."]},{"n":10,"es":["El botón de información y la luna suben un poco."],"en":["The info button and the moon move up a bit."]},{"n":11,"es":["Mapa de la isla: al tocar un número (o un lugar de la lista) se ilumina y aparece una tarjetita con su descripción y el botón «Ver ficha», que abre la ficha en una ventana sin salir del mapa.","Los números del mapa que se encimaban ahora se ven separados."],"en":["Island map: tapping a number (or a place in the list) highlights it and shows a small card with its description and a «See card» button that opens the card in a window without leaving the map.","Map numbers that overlapped are now spread apart."]},{"n":12,"es":["El botón de información y la luna suben un poco más.","Convertidor: ahora usa el tipo de cambio de casa de cambio (Divisas San Jorge, Cozumel) y muestra abajo también el bancario, con una explicación."],"en":["The info button and the moon move up a bit more.","Converter: now uses the exchange-house rate (Divisas San Jorge, Cozumel) and also shows the bank rate below, with an explanation."]},{"n":13,"es":["Convertidor: el tipo de cambio de casa de cambio ahora se revisa cada hora."],"en":["Converter: the exchange-house rate is now checked every hour."]},{"n":14,"es":["El botón de información vuelve a brillar suave cada 5 segundos, ahora siempre (ya no se apaga después del primer toque)."],"en":["The info button glows softly every 5 seconds again, now always (it no longer stops after the first tap)."]},{"n":15,"es":["Mapa de la isla: los nombres de la lista y de la tarjetita ya salen en español."],"en":["Island map: list and card names now follow the selected language."]},{"n":16,"es":["Convertidor: las cajas de cantidad, moneda y MXN quedan alineadas y los botones de montos caben en una sola fila."],"en":["Converter: amount, currency and MXN boxes are aligned and the amount buttons fit on one row."]},{"n":17,"es":["Los cangrejitos del pie de página ahora dicen «THANK YOU», sin signos de admiración.","Se quitó la línea oscura entre la playa y la arena del pie de página."],"en":["The footer crabs now spell «THANK YOU», without exclamation marks.","Removed the dark line between the beach and the sand in the footer."]},{"n":18,"es":["Cangrejitos: al tocarlos salen corriendo hacia los lados y algunos se meten en agujeros; a los 3 segundos regresan desde los dos lados y vuelven a formar la palabra.","Los cangrejitos dicen «GRACIAS» en español y «THANK YOU» en inglés."],"en":["Crabs: tap them and they run off to the sides, some dive into holes; after 3 seconds they come back from both sides and spell the word again.","The crabs spell «GRACIAS» in Spanish and «THANK YOU» in English."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
 try{prev=localStorage.getItem(K);localStorage.setItem(K,String(ult))}catch(e){}
 var items=H.filter(function(x){return prev===null?x.n===ult:x.n>+prev});if(!items.length)return;
 var m=document.getElementById("nov");if(!m||m.classList.contains("on")||window.COZU_NOV==="pending")return;
