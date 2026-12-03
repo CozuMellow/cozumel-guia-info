@@ -1587,10 +1587,20 @@ if(window.MutationObserver)new MutationObserver(function(){if(m.classList.contai
 #tpb .sgl{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;font-size:10.5px;margin:6px 0 2px;white-space:nowrap}
 #tpb .sgl.t5{gap:5px;font-size:9.5px}#tpb .sgl.sgw{flex-wrap:wrap;gap:4px 10px;white-space:normal;font-size:11px}.pins .nt a,#tpb .nt a{color:#8ab4ff}
 #tpb .sgl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;vertical-align:-1px}
-#tpb .pins .pin{display:block;width:100%;text-align:left;border-top:1px solid rgba(255,255,255,.1);color:#fff;padding:9px 2px}
+#tpb .pins .pin{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.1);color:#fff;padding:9px 2px;font:inherit;cursor:pointer}
+#tpb .pins .pin.on{background:rgba(255,216,74,.12);color:#ffd84a}
+#tpb .isl .pin{cursor:pointer}#tpb .isl .pin.on circle{fill:#ffd84a}
+#tpb .mpc{position:sticky;bottom:-14px;margin:10px -14px -14px;padding:12px 40px 14px 14px;background:#1d1146;border-top:2px solid #ffd84a;display:flex;gap:10px;align-items:flex-start;box-shadow:0 -6px 18px rgba(0,0,0,.45);z-index:2}
+#tpb .mpc[hidden]{display:none}
+#tpb .mpk{flex:none;width:26px;height:26px;border-radius:50%;background:#ffd84a;color:#120a2e;display:grid;place-items:center;font-size:13px}
+#tpb .mpt{min-width:0}#tpb .mpt>b{font-size:15px;color:#fff}#tpb .mpt p{margin:3px 0 8px;color:#d9d0f5;font-size:13px;line-height:1.4}
+#mpf{background:#ffd84a;color:#120a2e;border:0;border-radius:999px;padding:7px 14px;font:700 13px system-ui,sans-serif;cursor:pointer}
+#mpx{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
+#mfm{z-index:10000}#mfm .cpn{border-color:#ffd84a;box-shadow:0 0 22px rgba(255,216,74,.35)}#mfb{overflow:auto;padding:0 12px 14px}#mfb .card{margin:0}
 #tpb .pins .pin b{color:#8ab4ff;margin-right:6px}
 </style>
 <div class="cmod" id="tlm" role="dialog" aria-modal="true" aria-labelledby="tlt"><div class="cpn"><div class="cph"><b id="tlt"></b><button type="button" id="tlx" aria-label="Close">×</button></div><div id="tlg"></div></div></div>
+<div class="cmod" id="mfm" role="dialog" aria-modal="true" aria-labelledby="mft"><div class="cpn"><div class="cph"><b id="mft"></b><button type="button" id="mfx" aria-label="Close">×</button></div><div id="mfb"></div></div></div>
 <div class="cmod" id="tlp" role="dialog" aria-modal="true" aria-labelledby="tpt"><div class="cpn"><div class="cph"><b id="tpt"></b><span id="tpc" aria-hidden="true"></span></div><div id="tpb"></div><button type="button" class="tback" id="tpback"></button></div></div>
 <script>
 (function(){
@@ -1755,10 +1765,37 @@ function gpsBind(){var b=$("gpsb");if(b)b.onclick=gpsStart;gpsDraw()}
 /* ---------- 🗺️ Mapa de la isla ---------- */
 // [nombre exacto de la ficha (para abrirla), x, y en píxeles del mapa] — ubicaciones aproximadas
 var PINS=[["Benito Juárez Park",101.7,128.9],["Cozumel Island Museum",101.7,125.5],["Puerto de Abrigo",109.4,105.3],["Puerta Maya Cruise Center",78.5,158.5],["Money Bar Beach Club",66.0,172.5],["El Cielo",44.0,340.0],["San Gervasio",221.7,137.8],["El Cedral",83.9,268.2],["Castillo Real",280.1,70.6],["El Caracol (Punta Sur)",77.4,347.4],["Rancho Buenavista",151.4,268.6],["Jade Cenote (Chempita)",97.3,260.1],["Cenote Aerolito",87.5,141.8],["Punta Langosta Lighthouse",101.8,130.3],["Punta Molas",299.2,50.9],["Punta Sur",74.8,350.3],["Chankanaab Park · Parque Chankanaab",61.8,185.1],["Passion Island · Isla de la Pasión",150.5,67.5],["Palancar",28.9,320.7]];
-function rMap(){var dots="";PINS.forEach(function(p,k){var q=[p[1],p[2]];dots+='<g class="pin" data-k="'+k+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="9" fill="#8ab4ff" stroke="#120a2e" stroke-width="2"/><text x="'+q[0]+'" y="'+(+q[1]+3.5)+'" font-size="9" font-weight="800" text-anchor="middle" fill="#120a2e">'+(k+1)+"</text></g>"});
-var h=gpsHtml()+islSvg(dots)+'<p class="nt">'+L("Ubicaciones aproximadas.","Approximate locations.")+'</p><div class="pins">';
-PINS.forEach(function(p,k){h+='<span class="pin" data-k="'+k+'"><b>'+(k+1)+"</b>"+p[0].split(" · ")[es()&&p[0].indexOf(" · ")>0?1:0]+"</span>"});return h+"</div>"}
-function mapAfter(){gpsBind();$("tpb").onclick=null}
+var PMATCH=null;
+function pinCard(k){if(!PMATCH){PMATCH=PINS.map(function(pn){var nm=pn[0].split(" · ")[0].toLowerCase(),f=-1;
+D.forEach(function(d,j){if(f<0&&T(d,0).toLowerCase()===nm)f=j});
+if(f<0)D.forEach(function(d,j){if(f<0&&(T(d,0)+"|"+d[2]).toLowerCase().indexOf(nm)>=0)f=j});return f})}return PMATCH[k]}
+function pinName(k){var p=PINS[k][0];return p.split(" · ")[es()&&p.indexOf(" · ")>0?1:0]}
+// Separa los números que se encimarían (mínimo 18 unidades entre centros) y deja una rayita al punto real.
+function pinPos(){var P=PINS.map(function(p){return [p[1],p[2]]});for(var it=0;it<120;it++){var mv=false;
+for(var a=0;a<P.length;a++)for(var b=a+1;b<P.length;b++){var dx=P[b][0]-P[a][0],dy=P[b][1]-P[a][1],d=Math.hypot(dx,dy);
+if(d<18.5){if(d<.01){dx=0;dy=1;d=1}var f=(18.5-d)/2/d;P[a][0]-=dx*f;P[a][1]-=dy*f;P[b][0]+=dx*f;P[b][1]+=dy*f;mv=true}}if(!mv)break}return P}
+function rMap(){var dots="",lines="",P=pinPos();PINS.forEach(function(p,k){var x=P[k][0].toFixed(1),y=P[k][1].toFixed(1);
+if(Math.hypot(P[k][0]-p[1],P[k][1]-p[2])>3)lines+='<line x1="'+p[1]+'" y1="'+p[2]+'" x2="'+x+'" y2="'+y+'" stroke="#8ab4ff" stroke-width="1.2"/><circle cx="'+p[1]+'" cy="'+p[2]+'" r="2" fill="#8ab4ff"/>';
+dots+='<g class="pin" data-k="'+k+'"><circle cx="'+x+'" cy="'+y+'" r="9" fill="#8ab4ff" stroke="#120a2e" stroke-width="2"/><text x="'+x+'" y="'+(+y+3.5)+'" font-size="9" font-weight="800" text-anchor="middle" fill="#120a2e">'+(k+1)+"</text></g>"});
+var h=gpsHtml()+islSvg(lines+dots)+'<p class="nt">'+L("Toca un número para ver qué es. Ubicaciones aproximadas.","Tap a number to see what it is. Approximate locations.")+'</p><div class="pins">';
+PINS.forEach(function(p,k){h+='<button type="button" class="pin" data-k="'+k+'"><b>'+(k+1)+"</b>"+pinName(k)+"</button>"});
+return h+'</div><div class="mpc" id="mpc" hidden></div>'}
+function pinSel(k,fromList){var b=$("tpb"),c=$("mpc");if(!c)return;
+[].forEach.call(b.querySelectorAll(".isl .pin"),function(g){var on=+g.dataset.k===k;g.classList.toggle("on",on);if(on)g.parentNode.appendChild(g)});
+[].forEach.call(b.querySelectorAll(".pins .pin"),function(g){g.classList.toggle("on",+g.dataset.k===k)});
+var j=pinCard(k),d=D[j],t="";if(d){t=String(es()?d[4]:d[3]).replace(/<[^>]*>/g,"");var m=t.match(/^.{20,}?[.!?](\s|$)/);t=m?m[0]:t;if(t.length>170)t=t.slice(0,165).replace(/\s+\S*$/,"")+"…"}
+c.innerHTML='<b class="mpk">'+(k+1)+'</b><div class="mpt"><b>'+pinName(k)+'</b>'+(t?"<p>"+t+"</p>":"")+(d?'<button type="button" id="mpf">'+L("Ver ficha","See card")+" →</button>":"")+'</div><button type="button" id="mpx" aria-label="'+L("Cerrar","Close")+'">×</button>';
+c.hidden=false;if(fromList){var sv=b.querySelector("svg.isl");sv&&b.scrollTo({top:sv.offsetTop-b.offsetTop-8,behavior:"smooth"})}}
+function pinOff(){var b=$("tpb"),c=$("mpc");if(c)c.hidden=true;[].forEach.call(b.querySelectorAll(".pin.on"),function(g){g.classList.remove("on")})}
+function fichaVer(j){var m=$("mfm");if(!m||!D[j])return;var src=$("c"+j),h;
+if(src){var cl=src.cloneNode(true);cl.removeAttribute("id");[].forEach.call(cl.querySelectorAll("[id]"),function(e){e.removeAttribute("id")});h=cl.outerHTML}
+else{var d=D[j];h='<div class="card"><div class="body"><h2>'+T(d,es()?1:0)+"</h2><p>"+(es()?d[4]:d[3])+"</p></div></div>"}
+$("mft").textContent=T(D[j],es()?1:0);$("mfx").setAttribute("aria-label",L("Cerrar","Close"));$("mfb").innerHTML=h;$("mfb").scrollTop=0;m.classList.add("on")}
+(function(){var m=$("mfm");if(!m)return;function x(){m.classList.remove("on")}$("mfx").onclick=x;m.addEventListener("click",function(e){if(e.target===m)x()})})();
+function mapAfter(){gpsBind();$("tpb").onclick=function(e){var t=e.target;if(t.id==="gpsb")return;
+if(t.id==="mpx"){pinOff();return}
+if(t.id==="mpf"){var on=$("tpb").querySelector(".pins .pin.on");if(on)fichaVer(pinCard(+on.dataset.k));return}
+var g=t.closest&&t.closest(".pin");if(g)pinSel(+g.dataset.k,!!g.closest(".pins"))}}
 
 /* ---------- 🟤 Sargazo ---------- */
 var SGK="cozu-sargazo2",SGU="https://raw.githubusercontent.com/CozuMellow/cozumel-sargazo/main/sargazo.json";
@@ -1922,7 +1959,7 @@ document.body.appendChild(m)}
 setTimeout(function(){if(!window.fetch)return;fetch(U+"?t="+Math.floor(Date.now()/36e5)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.version&&cmp(mine(),j.version)<0&&!snoozed(j.version))show(j)}).catch(function(){})},5000)})();</script>
 <style>#apv .apb{padding:4px 18px 18px;font-size:14px;line-height:1.45}#apv .apb p{margin:4px 0 8px}#apv .apb ul{margin:0 0 10px;padding-left:18px}#apv .apb li{margin:3px 0}#apv .apg{display:block;text-align:center;margin:14px 0 6px;background:#39ff88;color:#042;font-weight:800;border-radius:999px;padding:12px;text-decoration:none;font-size:15px}#apv .apn{display:block;width:100%;background:none;border:0;color:#fff;opacity:.75;font:600 14px system-ui,sans-serif;padding:10px;cursor:pointer}</style>
 <script>/* SOLO PRUEBA: novedades de cada guía de prueba, una sola vez */
-(function(){var H=[{"n":4,"es":["Más espacio entre el botón de versión y la luna.","Ahora cada guía de prueba nueva te muestra sus novedades en esta ventana."],"en":["More space between the version button and the moon.","Each new test guide now shows what changed in this window."]},{"n":5,"es":["Cangrejitos en la arena del pie de página que forman «¡THANK YOU!»."],"en":["Little crabs on the footer beach spelling «THANK YOU!»."]},{"n":6,"es":["El botón de información (i) ahora flota arriba a la izquierda, igual que el de música."],"en":["The info button (i) now floats at the top left, like the music button."]},{"n":7,"es":["El botón de información regresa a su diseño de pastilla (i v1.0), ahora flotante."],"en":["The info button is back to its pill design (i v1.0), now floating."]},{"n":8,"es":["Mi ubicación ahora muestra la precisión del GPS (por ejemplo ±15 m) y, si es baja, un círculo en el mapa."],"en":["My location now shows the GPS accuracy (e.g. ±15 m) and, when it's low, a circle on the map."]},{"n":9,"es":["Mapa de la isla: tocar un número o la lista ya no hace nada (antes filtraba la guía y parecía bloqueada)."],"en":["Island map: tapping a number or the list no longer does anything (it used to filter the guide and seemed stuck)."]},{"n":10,"es":["El botón de información y la luna suben un poco."],"en":["The info button and the moon move up a bit."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
+(function(){var H=[{"n":4,"es":["Más espacio entre el botón de versión y la luna.","Ahora cada guía de prueba nueva te muestra sus novedades en esta ventana."],"en":["More space between the version button and the moon.","Each new test guide now shows what changed in this window."]},{"n":5,"es":["Cangrejitos en la arena del pie de página que forman «¡THANK YOU!»."],"en":["Little crabs on the footer beach spelling «THANK YOU!»."]},{"n":6,"es":["El botón de información (i) ahora flota arriba a la izquierda, igual que el de música."],"en":["The info button (i) now floats at the top left, like the music button."]},{"n":7,"es":["El botón de información regresa a su diseño de pastilla (i v1.0), ahora flotante."],"en":["The info button is back to its pill design (i v1.0), now floating."]},{"n":8,"es":["Mi ubicación ahora muestra la precisión del GPS (por ejemplo ±15 m) y, si es baja, un círculo en el mapa."],"en":["My location now shows the GPS accuracy (e.g. ±15 m) and, when it's low, a circle on the map."]},{"n":9,"es":["Mapa de la isla: tocar un número o la lista ya no hace nada (antes filtraba la guía y parecía bloqueada)."],"en":["Island map: tapping a number or the list no longer does anything (it used to filter the guide and seemed stuck)."]},{"n":10,"es":["El botón de información y la luna suben un poco."],"en":["The info button and the moon move up a bit."]},{"n":11,"es":["Mapa de la isla: al tocar un número (o un lugar de la lista) se ilumina y aparece una tarjetita con su descripción y el botón «Ver ficha», que abre la ficha en una ventana sin salir del mapa.","Los números del mapa que se encimaban ahora se ven separados."],"en":["Island map: tapping a number (or a place in the list) highlights it and shows a small card with its description and a «See card» button that opens the card in a window without leaving the map.","Map numbers that overlapped are now spread apart."]}],K="cozu-prueba-vista",prev=null;if(!H.length)return;var ult=H[H.length-1].n;
 try{prev=localStorage.getItem(K);localStorage.setItem(K,String(ult))}catch(e){}
 var items=H.filter(function(x){return prev===null?x.n===ult:x.n>+prev});if(!items.length)return;
 var m=document.getElementById("nov");if(!m||m.classList.contains("on")||window.COZU_NOV==="pending")return;
