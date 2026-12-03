@@ -46,7 +46,8 @@ return {native:nat,list:list,at:at,add:add,del:del,ep:ep,min:min}})();</script>
 </style>
 <style>
 :root{--bg:#120a2e;--card:#1e1347;--ink:#f3eeff;--mute:#b9aee0;--g:#39ff88;--p:#c04bff;--t:#2de2e6;--pk:#ff4fa3;color-scheme:dark;box-sizing:border-box}
-*,*::before,*::after{box-sizing:inherit}
+*,*::before,*::after{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role=button]:focus:not(:focus-visible){outline:none}
 body{margin:0;background:linear-gradient(180deg,#120a2e 0%,#2a0f55 60%,#0f3b4a 100%) fixed;color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%;overscroll-behavior-x:none;touch-action:pan-x pan-y pinch-zoom}
 .w{max-width:760px;margin:0 auto;padding:20px 16px 40px}
