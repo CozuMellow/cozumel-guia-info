@@ -1874,7 +1874,7 @@ function fecha(t){try{return new Date(t).toLocaleString(es()?"es-MX":"en-US",{da
 var cur=null;
 function tpClk(){var c=$("tpc");if(!c)return;var on=!!(cur&&cur.id==="fer"&&pn.classList.contains("on"));c.classList.toggle("on",on);if(!on)return;try{c.innerHTML="<small>"+L("Hora local","Local time")+"</small>"+new Intl.DateTimeFormat(es()?"es-MX":"en-US",{timeZone:"America/Cancun",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:!es()}).format(new Date())}catch(e){}}
 setInterval(tpClk,1000);
-function panel(t){cur=t;etiquetas();desdeMenu=pn;m.classList.remove("on");$("tpt").textContent=t.i+" "+L(t.es[0],t.en[0]);$("tpb").classList.toggle("split",t.id==="fer");$("tpb").innerHTML=t.render();$("tpb").scrollTop=0;$("tpb").onclick=null;pn.classList.add("on");tpClk();t.after&&t.after()}
+function panel(t){cur=t;etiquetas();desdeMenu=pn;$("tpt").textContent=t.i+" "+L(t.es[0],t.en[0]);$("tpb").classList.toggle("split",t.id==="fer");$("tpb").innerHTML=t.render();$("tpb").scrollTop=0;$("tpb").onclick=null;pn.classList.add("on");tpClk();t.after&&t.after();/* El menú (encima) se quita cuando el panel ya se dibujó: así no se ve un cuadro vacío al cambiar. */requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){m.classList.remove("on")},30)})})}
 function cierraP(){pn.classList.remove("on")}
 // Abre una herramienta desde una ficha (p. ej. el convertidor); al cerrarla se vuelve a la ficha, no al menú.
 window.cozuOpenTool=function(id){var t=TOOLS.filter(function(x){return x.id===id})[0];if(t){panel(t);desdeMenu=null;$("tpback").textContent=L("‹ Volver a la ficha","‹ Back to the card")}};
