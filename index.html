@@ -1616,7 +1616,7 @@ var mo=new MutationObserver(sync);
 ids.forEach(function(i){var e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden","class"]})});
 sync()})();
 </script>
-<script id="guia-novedades">window.GUIA_NOVEDADES={"v":5,"h":[],"l":"1.0"};</script>
+<script id="guia-novedades">window.GUIA_NOVEDADES={"v":1,"h":[],"l":"1.0"};</script>
 <!-- Novedades: al abrir una guía nueva, muestra qué cambió (datos en window.GUIA_NOVEDADES) -->
 <style>
 #nov{z-index:2147483000}
@@ -1724,7 +1724,7 @@ window.cozuTrivia=abre;})();
 #abm .abg{color:#2de2e6}
 #abm .abbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0 0;padding:12px 14px;border-radius:999px;font:800 15px system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;border:0}
 #abm .abcf{background:#ffdd00;color:#1b1206;box-shadow:0 0 14px rgba(255,221,0,.45)}
-#abm .abcf span{font-size:20px}#abm .shr{margin:12px 0 4px;max-width:none;padding:14px 12px 16px;box-shadow:none;border-width:1.5px}#abm .shr h2{font-size:17px}#abm .shr p{font-size:14px;margin-bottom:12px}#abm .shq{width:min(190px,60vw);margin-bottom:14px}#abm .shb{font-size:15px;padding:10px 18px}
+#abm .abcf span{font-size:20px}#abm .ablt{background:#39ff88;color:#120a2e;box-shadow:0 0 14px rgba(57,255,136,.45)}#abm .ablt span{font-size:20px;font-weight:900}#abm .shr{margin:12px 0 4px;max-width:none;padding:14px 12px 16px;box-shadow:none;border-width:1.5px}#abm .shr h2{font-size:17px}#abm .shr p{font-size:14px;margin-bottom:12px}#abm .shq{width:min(190px,60vw);margin-bottom:14px}#abm .shb{font-size:15px;padding:10px 18px}
 #abm .abcn{display:flex;gap:8px}
 #abm .abcn a{flex:1;background:transparent;color:#2de2e6;border:1.5px solid #2de2e6}
 #abm .abn{margin:6px 0 0;font-size:12px;color:#b9aee0;text-align:center}
@@ -1761,7 +1761,7 @@ var h='<dl><dt>'+(e?"Desarrollado por":"Developed by")+'</dt><dd>CozuMellow</dd>
 +(ml?'<a class="abbtn" href="mailto:'+ml+'">'+(e?"Correo":"Email")+'</a>':"")+'</div>'
 +(function(){var L=window.COZU_AVISOS||[],n=L.filter(function(a){try{return localStorage.getItem(a.k)==="1"}catch(x){return false}}).length;return '<button type="button" class="abbtn abav" id="abav"'+(n?"":" disabled")+'><span>🔔</span>'+(n?(e?"Volver a mostrar los avisos":"Show tips again"):(e?"Todos los avisos están activos":"All tips are on"))+'</button>'})()
 +'<p class="abcr">'+(e?"Datos: ":"Data: ")+'<b>APIQROO</b> · <b>Open-Meteo</b> · <b>'+(e?"Observatorio Ciudadano del Sargazo":"Citizen Sargassum Observatory")+'</b> · <b>Copernicus Sentinel-2</b><br>© '+new Date().getFullYear()+' CozuMellow · '+(e?"Hecho con 🌴 y ☕":"Made with 🌴 and ☕")+'</p>';
-document.getElementById("abb").innerHTML=h;/* Copia del recuadro "Comparte la app" del pie de página (el original se queda en su lugar). */var so=document.getElementById("shr"),ac=document.getElementById("abnp")||document.getElementById("abcf");if(so&&ac){var sc=so.cloneNode(true);sc.id="shr2";[].forEach.call(sc.querySelectorAll("[id]"),function(x){x.id+="2"});sc.innerHTML=sc.innerHTML.replace(/url\(#shg\)/g,"url(#shg2)");ac.after(sc)}
+document.getElementById("abb").innerHTML=h;/* Copia del recuadro "Comparte la app" del pie de página (el original se queda en su lugar). */var so=document.getElementById("shr"),ac=document.getElementById("abnp")||document.getElementById("abcf");if(so&&ac){var sc=so.cloneNode(true);sc.id="shr2";[].forEach.call(sc.querySelectorAll("[id]"),function(x){x.id+="2"});sc.innerHTML=sc.innerHTML.replace(/url\(#shg\)/g,"url(#shg2)");ac.after(sc)}if(ac){var lt=document.createElement("a");lt.className="abbtn ablt";lt.href="https://linktr.ee/CozuMellow";lt.target="_blank";lt.rel="noopener";lt.innerHTML="<span>✳</span>"+(e?"Más de CozuMellow · Linktree":"More from CozuMellow · Linktree");(document.getElementById("shr2")||ac).after(lt)}
 var cf=document.getElementById("abcf");if(!BMC)cf.onclick=function(ev){ev.preventDefault()}
 var av=document.getElementById("abav");av.onclick=function(){var L=window.COZU_AVISOS||[];L.forEach(function(a){try{localStorage.removeItem(a.k)}catch(x){}});av.disabled=true;av.innerHTML="<span>✓</span>"+(e?"Avisos reactivados":"Tips turned back on");setTimeout(function(){cierra();L.forEach(function(a){a.show&&a.show()})},900)}}
 function abre(){pinta();m.classList.add("on")}
