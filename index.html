@@ -1616,7 +1616,7 @@ var mo=new MutationObserver(sync);
 ids.forEach(function(i){var e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden","class"]})});
 sync()})();
 </script>
-<script id="guia-novedades">window.GUIA_NOVEDADES={"v":4,"h":[],"l":"1.0"};</script>
+<script id="guia-novedades">window.GUIA_NOVEDADES={"v":5,"h":[],"l":"1.0"};</script>
 <!-- Novedades: al abrir una guía nueva, muestra qué cambió (datos en window.GUIA_NOVEDADES) -->
 <style>
 #nov{z-index:2147483000}
@@ -2500,7 +2500,7 @@ function fit(){q=0;ls.querySelectorAll(".cln").forEach(function(e){e.dataset.fmi
 function later(){if(!q)q=requestAnimationFrame(fit)}
 if(window.MutationObserver)new MutationObserver(later).observe(ls,{childList:true});addEventListener("resize",later);later()})();
 </script>
-<style>.czoff,.czoff *{animation-play-state:paused!important}</style><script>/* Rendimiento: pausa las animaciones de las escenas (encabezado y pie) cuando no se ven en pantalla. */(function(){if(!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("czoff",!e.isIntersecting)})},{rootMargin:"60px"});function go(){document.querySelectorAll(".hero>.sky,.hero>.scene,.hero>.hd,footer.ft").forEach(function(el){io.observe(el)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>
+<style>.czoff,.czoff *{animation-play-state:paused!important}.fw>.sky .moon{top:90px}.fw>.fb{margin-bottom:-14px;z-index:2}</style><script>/* Rendimiento: pausa las animaciones de las escenas (encabezado y pie) cuando no se ven en pantalla. */(function(){if(!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("czoff",!e.isIntersecting)})},{rootMargin:"60px"});function go(){document.querySelectorAll(".hero>.sky,.hero>.scene,.hero>.hd,footer.ft").forEach(function(el){io.observe(el)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>
 </body>
 </html>
 
