@@ -12,11 +12,5 @@ Al abrirse, la app revisa `version.json`. Si hay una versión más nueva que la 
 No edites estos archivos a mano: se publican desde el repositorio privado de la app con
 `herramientas/publicar_guia.py`.
 
-## App instalable desde Chrome (GitHub Pages)
-
-Este repositorio también se publica en GitHub Pages: **https://cozumellow.github.io/cozumel-guia-info/**.
-Desde ahí la guía se instala como app desde Chrome (o "Agregar a inicio" en iPhone), sin APK ni advertencias.
-
-- `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: nombre e ícono de la app.
-- `sw.js`: permite instalarla y abrirla sin internet (red primero; si no hay, la última copia guardada).
-- Las alarmas propias de la app solo existen en la APK; en la versión web no aparece el botón ⏰.
+La versión instalable desde el navegador (app web) está en el repositorio
+[`likealocal`](https://github.com/CozuMellow/likealocal): https://cozumellow.github.io/likealocal/
